@@ -99,11 +99,11 @@
       margin-bottom: 14px;
     }
 
-    /* กล่องประวัติ + Infographic ย่อ */
+    /* กล่องประวัติ + โซนมาสคอตขนาดใหญ่ด้านขวา */
     .bio-grid {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 16px;
+      gap: 20px;
       align-items: end;
     }
 
@@ -127,55 +127,47 @@
       color: #fbbf24;
     }
 
-    /* ================= โซนสถิติ + โลโก้ & มาสคอตด้านบน ================= */
-    .stats-group {
-      display: flex;
-      gap: 14px;
-      align-items: flex-end;
-    }
-
-    .stat-col {
+    /* โซนมาสคอตใหญ่ + กล่องสถิติคู่ด้านล่าง */
+    .right-showcase {
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    /* รูปโลโก้สีทองและมาสคอตเหนือกล่อง */
-    .top-badge-img {
-      height: 76px;
+    .mascot-hero {
+      height: 145px; /* ขยายมาสคอตให้ใหญ่ชัดเจน */
       width: auto;
       object-fit: contain;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
-      transition: transform 0.3s ease;
-    }
-
-    .top-badge-img.mascot-float {
-      height: 88px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
       animation: mascotBounce 3.5s ease-in-out infinite;
     }
 
     @keyframes mascotBounce {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .stats-group {
+      display: flex;
+      gap: 10px;
     }
 
     .stat-pill {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(245, 158, 11, 0.08));
       border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 18px;
-      padding: 12px 18px;
+      border-radius: 16px;
+      padding: 10px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 108px;
+      min-width: 100px;
       text-align: center;
     }
 
     .stat-num {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 700;
       color: #fbbf24;
       text-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
@@ -236,19 +228,21 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 16px;
-      padding: 10px;
+      padding: 8px;
       font-size: 40px;
       box-shadow: 
         inset 0 3px 8px rgba(255, 255, 255, 0.55),
         inset 0 -5px 10px rgba(0, 0, 0, 0.4),
         0 12px 22px rgba(0, 0, 0, 0.4);
       transition: transform 0.3s ease;
+      overflow: hidden;
     }
 
     .icon-3d-img-box img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      border-radius: 16px;
       filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
       transition: transform 0.3s ease;
     }
@@ -284,7 +278,7 @@
       .profile-top { flex-direction: column; text-align: center; }
       .bio-grid { grid-template-columns: 1fr; }
       .bio-box { text-align: left; }
-      .stats-group { justify-content: center; margin-top: 8px; }
+      .right-showcase { margin-top: 10px; }
       .app-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -293,6 +287,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="container">
@@ -317,18 +312,14 @@
               </ul>
             </div>
 
-            <!-- โลโก้สีทองเหนือ 6 Web Apps และ มาสคอตเหนือ ✓ พร้อมใช้งาน -->
-            <div class="stats-group">
-              <div class="stat-col">
-                <img src="logo.png.png" alt="โลโก้ กฟภ." class="top-badge-img">
+            <!-- มาสคอตขนาดใหญ่วางตรงกลางเหนือกล่องสถิติคู่ (เอาโลโก้ กฟภ. ออกแล้ว) -->
+            <div class="right-showcase">
+              <img src="mascot.png" alt="มาสคอต Watt-D" class="mascot-hero" onerror="this.src='mascot.png.png'">
+              <div class="stats-group">
                 <div class="stat-pill">
                   <span class="stat-num">6</span>
                   <span class="stat-label">Web Apps</span>
                 </div>
-              </div>
-
-              <div class="stat-col">
-                <img src="mascot.png.png" alt="มาสคอต Watt-D" class="top-badge-img mascot-float">
                 <div class="stat-pill">
                   <span class="stat-num">✓</span>
                   <span class="stat-label">พร้อมใช้งาน</span>
@@ -348,10 +339,10 @@
 
     <div class="app-grid">
       
-      <!-- ปุ่ม 1 -->
+      <!-- ปุ่ม 1: รองรับทั้ง icon1.jpg และ icon1.png อัตโนมัติ -->
       <a href="https://ใส่ลิงก์เว็บแอปที่1.com" target="_blank" class="app-card">
         <div class="icon-3d-img-box c-purple-1">
-          <img src="icon1.png.png" alt="Icon 1" onerror="this.outerHTML='<span>⏰</span>'">
+          <img src="icon1.jpg" alt="Icon 1" onerror="this.onerror=null; this.src='icon1.png';">
         </div>
         <div class="app-title">ระบบลงเวลา</div>
         <div class="app-desc">ผู้ปฏิบัติงานระบบไฟฟ้า บริษัท ETE</div>
@@ -369,7 +360,7 @@
       <!-- ปุ่ม 3 -->
       <a href="https://ใส่ลิงก์เว็บแอปที่3.com" target="_blank" class="app-card">
         <div class="icon-3d-img-box c-purple-2">
-          <img src="icon3.png.png" alt="Icon 3" onerror="this.outerHTML='<span>📝</span>'">
+          <img src="icon3.png" alt="Icon 3" onerror="this.src='icon3.png.png'">
         </div>
         <div class="app-title">PEA Smart Meter FCPR</div>
         <div class="app-desc">ระบบค้นหาพิกัดมิเตอร์อัตโนมัติ</div>
@@ -380,8 +371,8 @@
         <div class="icon-3d-img-box c-gold-2">
           <img src="icon4.png" alt="Icon 4" onerror="this.outerHTML='<span>📊</span>'">
         </div>
-        <div class="app-title">อยู่ระหว่างพัฒนา</div>
-        <div class="app-desc">.....</div>
+        <div class="app-title">ฐานข้อมูล</div>
+        <div class="app-desc">ตรวจสอบรายการในชีต</div>
       </a>
 
       <!-- ปุ่ม 5 -->
@@ -389,8 +380,8 @@
         <div class="icon-3d-img-box c-purple-3">
           <img src="icon5.png" alt="Icon 5" onerror="this.outerHTML='<span>⚙️</span>'">
         </div>
-        <div class="app-title">อยู่ระหว่างพัฒนา</div>
-        <div class="app-desc">.....</div>
+        <div class="app-title">ระบบงานซ่อมบำรุง</div>
+        <div class="app-desc">แจ้งซ่อมและติดตามงาน</div>
       </a>
 
       <!-- ปุ่ม 6 -->
