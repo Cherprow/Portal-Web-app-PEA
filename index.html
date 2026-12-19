@@ -90,14 +90,14 @@
       gap: 28px;
     }
 
-    .avatar-ring {
-      width: 130px;
-      height: 130px;
+    .avatar-img {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
-      padding: 5px;
-      background: linear-gradient(135deg, #fbbf24, #a855f7, #38bdf8);
-      box-shadow: 0 10px 25px rgba(168, 85, 247, 0.5);
-      flex-shrink: 0;
+      object-fit: cover;
+      object-position: 50% 15%; /* เพิ่มบรรทัดนี้เพื่อเลื่อนใบหน้าให้อยู่กลางวงกลม */
+      background: #1e1b4b;
+      border: 3px solid rgba(255, 255, 255, 0.8);
     }
 
     .avatar-img {
@@ -320,15 +320,15 @@
         </div>
         <div class="profile-details">
           <span class="badge-role">✦ ผู้พัฒนาและดูแลระบบ</span>
-          <h1 class="profile-name">ชื่อ - นามสกุล ของคุณ</h1>
-          <div class="profile-sub">ตำแหน่งงาน / แผนกหรือหน่วยงานของคุณ</div>
+          <h1 class="profile-name">Mr.Sayommpoo Cherprow</h1>
+          <div class="profile-sub">พนักงานช่างระดับ 6 / PEA JOMPHRA</div>
           
           <div class="bio-grid">
             <div class="bio-box">
               <ul>
-                <li>ปัจจุบัน: ปฏิบัติงานด้าน... (ระบุหน้าที่หลัก)</li>
-                <li>พัฒนาระบบเว็บแอปพลิเคชันเพื่อลดขั้นตอนงานเอกสาร</li>
-                <li>ออกแบบระบบฐานข้อมูลและฟอร์มอัตโนมัติ</li>
+                <li>ปัจจุบัน: ปฏิบัติงานด้าน... (สำรวจ,ออกแบบ,ประมาณการระบบไฟฟ้า)</li>
+                <li>พัฒนาระบบเว็บแอปพลิเคชันเพื่อลดขั้นตอนงานด้านเอกสาร</li>
+                <li>ออกแบบระบบฐานข้อมูลและฟอร์มอัตโนมัติ Auto Flow</li>
               </ul>
             </div>
             <div class="stats-group">
