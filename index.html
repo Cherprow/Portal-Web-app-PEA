@@ -19,7 +19,7 @@
       color: #ffffff;
       display: flex;
       justify-content: center;
-      padding: 40px 20px;
+      padding: 45px 20px;
       overflow-x: hidden;
     }
 
@@ -39,6 +39,7 @@
       padding: 30px;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
       margin-bottom: 35px;
+      position: relative;
     }
 
     .profile-top {
@@ -103,7 +104,7 @@
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 16px;
-      align-items: stretch;
+      align-items: end;
     }
 
     .bio-box {
@@ -126,26 +127,55 @@
       color: #fbbf24;
     }
 
+    /* ================= โซนสถิติ + โลโก้ & มาสคอตด้านบน ================= */
     .stats-group {
       display: flex;
-      gap: 12px;
+      gap: 14px;
+      align-items: flex-end;
+    }
+
+    .stat-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* รูปโลโก้สีทองและมาสคอตเหนือกล่อง */
+    .top-badge-img {
+      height: 76px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+      transition: transform 0.3s ease;
+    }
+
+    .top-badge-img.mascot-float {
+      height: 88px;
+      margin-bottom: 4px;
+      animation: mascotBounce 3.5s ease-in-out infinite;
+    }
+
+    @keyframes mascotBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
 
     .stat-pill {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(245, 158, 11, 0.08));
       border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 18px;
-      padding: 14px 18px;
+      padding: 12px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 105px;
+      min-width: 108px;
       text-align: center;
     }
 
     .stat-num {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: #fbbf24;
       text-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
@@ -198,7 +228,6 @@
       box-shadow: 0 20px 38px rgba(245, 158, 11, 0.3);
     }
 
-    /* กล่องใส่รูปภาพไอคอน 3D (.png) */
     .icon-3d-img-box {
       width: 84px;
       height: 84px;
@@ -232,7 +261,6 @@
       transform: scale(1.1);
     }
 
-    /* เฉดสีม่วงและทองสลับมิติทั้ง 6 ปุ่ม */
     .c-purple-1 { background: linear-gradient(145deg, #a855f7, #581c87); }
     .c-gold-1   { background: linear-gradient(145deg, #fde047, #d97706); }
     .c-purple-2 { background: linear-gradient(145deg, #9333ea, #3b0764); }
@@ -256,7 +284,7 @@
       .profile-top { flex-direction: column; text-align: center; }
       .bio-grid { grid-template-columns: 1fr; }
       .bio-box { text-align: left; }
-      .stats-group { justify-content: center; }
+      .stats-group { justify-content: center; margin-top: 8px; }
       .app-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -288,74 +316,84 @@
                 <li>ออกแบบระบบฐานข้อมูลและฟอร์มอัตโนมัติ Auto Flow</li>
               </ul>
             </div>
+
+            <!-- โลโก้สีทองเหนือ 6 Web Apps และ มาสคอตเหนือ ✓ พร้อมใช้งาน -->
             <div class="stats-group">
-              <div class="stat-pill">
-                <span class="stat-num">6</span>
-                <span class="stat-label">Web Apps</span>
+              <div class="stat-col">
+                <img src="logo.png.png" alt="โลโก้ กฟภ." class="top-badge-img">
+                <div class="stat-pill">
+                  <span class="stat-num">6</span>
+                  <span class="stat-label">Web Apps</span>
+                </div>
               </div>
-              <div class="stat-pill">
-                <span class="stat-num">✓</span>
-                <span class="stat-label">พร้อมใช้งาน</span>
+
+              <div class="stat-col">
+                <img src="mascot.png.png" alt="มาสคอต Watt-D" class="top-badge-img mascot-float">
+                <div class="stat-pill">
+                  <span class="stat-num">✓</span>
+                  <span class="stat-label">พร้อมใช้งาน</span>
+                </div>
               </div>
             </div>
+
           </div>
         </div>
       </div>
     </div>
 
-    <!-- รายการเว็บแอป 6 ปุ่ม (รองรับอัปโหลดไฟล์ icon1.png - icon6.png) -->
+    <!-- รายการเว็บแอป 6 ปุ่ม -->
     <div class="section-title">
       <span>❖ เว็บแอปพลิเคชันพร้อมใช้งาน</span>
     </div>
 
     <div class="app-grid">
       
-      <!-- ปุ่ม 1: อัปโหลดรูปชื่อ icon1.png -->
+      <!-- ปุ่ม 1 -->
       <a href="https://ใส่ลิงก์เว็บแอปที่1.com" target="_blank" class="app-card">
         <div class="icon-3d-img-box c-purple-1">
-          <img src="icon1.png" alt="Icon 1" onerror="this.outerHTML='<span>⏰</span>'">
+          <img src="icon1.png.jpg" alt="Icon 1" onerror="this.outerHTML='<span>⏰</span>'">
         </div>
         <div class="app-title">ระบบลงเวลา</div>
-        <div class="app-desc">บันทึกเวลาปฏิบัติงาน</div>
+        <div class="app-desc">ผู้ปฏิบัติงานระบบไฟฟ้า บริษัท ETE</div>
       </a>
 
-      <!-- ปุ่ม 2: อัปโหลดรูปชื่อ icon2.png -->
+      <!-- ปุ่ม 2 -->
       <a href="https://ใส่ลิงก์เว็บแอปที่2.com" target="_blank" class="app-card">
         <div class="icon-3d-img-box c-gold-1">
           <img src="icon2.png" alt="Icon 2" onerror="this.outerHTML='<span>📑</span>'">
         </div>
-        <div class="app-title">จัดซื้อจัดจ้าง</div>
-        <div class="app-desc">สร้างเอกสารขออนุมัติ</div>
+        <div class="app-title">อยู่ระหว่างพัฒนา</div>
+        <div class="app-desc">.....</div>
       </a>
 
-      <!-- ปุ่ม 3: อัปโหลดรูปชื่อ icon3.png -->
+      <!-- ปุ่ม 3 -->
       <a href="https://ใส่ลิงก์เว็บแอปที่3.com" target="_blank" class="app-card">
         <div class="icon-3d-img-box c-purple-2">
-          <img src="icon3.png" alt="Icon 3" onerror="this.outerHTML='<span>📝</span>'">
+          <img src="icon3.png.png" alt="Icon 3" onerror="this.outerHTML='<span>📝</span>'">
         </div>
-        <div class="app-title">กรอกแบบฟอร์ม</div>
-        <div class="app-desc">พิมพ์เอกสารอัตโนมัติ</div>
+        <div class="app-title">PEA Smart Meter FCPR</div>
+        <div class="app-desc">ระบบค้นหาพิกัดมิเตอร์อัตโนมัติ</div>
       </a>
 
-      <!-- ปุ่ม 4: อัปโหลดรูปชื่อ icon4.png -->
+      <!-- ปุ่ม 4 -->
       <a href="https://ใส่ลิงก์เว็บแอปที่4.com" target="_blank" class="app-card">
         <div class="icon-3d-img-box c-gold-2">
           <img src="icon4.png" alt="Icon 4" onerror="this.outerHTML='<span>📊</span>'">
         </div>
-        <div class="app-title">ฐานข้อมูล</div>
-        <div class="app-desc">ตรวจสอบรายการในชีต</div>
+        <div class="app-title">อยู่ระหว่างพัฒนา</div>
+        <div class="app-desc">.....</div>
       </a>
 
-      <!-- ปุ่ม 5: อัปโหลดรูปชื่อ icon5.png -->
+      <!-- ปุ่ม 5 -->
       <a href="https://ใส่ลิงก์เว็บแอปที่5.com" target="_blank" class="app-card">
         <div class="icon-3d-img-box c-purple-3">
           <img src="icon5.png" alt="Icon 5" onerror="this.outerHTML='<span>⚙️</span>'">
         </div>
-        <div class="app-title">ระบบงานซ่อมบำรุง</div>
-        <div class="app-desc">แจ้งซ่อมและติดตามงาน</div>
+        <div class="app-title">อยู่ระหว่างพัฒนา</div>
+        <div class="app-desc">.....</div>
       </a>
 
-      <!-- ปุ่ม 6: อัปโหลดรูปชื่อ icon6.png -->
+      <!-- ปุ่ม 6 -->
       <a href="https://ใส่ลิงก์เว็บแอปที่6.com" target="_blank" class="app-card">
         <div class="icon-3d-img-box c-gold-3">
           <img src="icon6.png" alt="Icon 6" onerror="this.outerHTML='<span>📁</span>'">
