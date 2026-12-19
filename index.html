@@ -15,72 +15,29 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top left, #2e1065, #1e1b4b 50%, #0f172a 100%);
+      background: radial-gradient(circle at top center, #4c1d95 0%, #2e1065 45%, #17082e 100%);
       color: #ffffff;
       display: flex;
       justify-content: center;
       padding: 40px 20px;
-      position: relative;
       overflow-x: hidden;
-    }
-
-    /* พื้นหลัง 3D CGI Orbs ลอยตัว */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(2px);
-      z-index: 0;
-      animation: float 8s ease-in-out infinite;
-    }
-    .orb-1 {
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle at 30% 30%, #fbbf24, #d97706 60%, #78350f);
-      top: -60px;
-      left: -60px;
-      box-shadow: 0 20px 50px rgba(245, 158, 11, 0.4);
-    }
-    .orb-2 {
-      width: 350px;
-      height: 350px;
-      background: radial-gradient(circle at 30% 30%, #a855f7, #6b21a8 65%, #3b0764);
-      bottom: -80px;
-      right: -80px;
-      box-shadow: 0 20px 60px rgba(168, 85, 247, 0.45);
-      animation-delay: -4s;
-    }
-    .orb-3 {
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7 70%, #0c4a6e);
-      top: 40%;
-      right: 12%;
-      box-shadow: 0 15px 35px rgba(56, 189, 248, 0.35);
-      animation-duration: 6s;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-22px) rotate(6deg); }
     }
 
     .container {
       width: 100%;
       max-width: 900px;
-      position: relative;
-      z-index: 1;
     }
 
-    /* การ์ดโปรไฟล์แบบ Glassmorphism */
+    /* การ์ดโปรไฟล์ Glassmorphism โทนม่วง-ทอง */
     .glass-card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-top: 2px solid rgba(251, 191, 36, 0.6);
+      background: rgba(46, 16, 101, 0.48);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-top: 2px solid rgba(253, 224, 71, 0.75);
       border-radius: 28px;
       padding: 30px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
       margin-bottom: 35px;
     }
 
@@ -90,14 +47,14 @@
       gap: 28px;
     }
 
-    .avatar-img {
-      width: 100%;
-      height: 100%;
+    .avatar-ring {
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
-      object-fit: cover;
-      object-position: 50% 15%; /* เพิ่มบรรทัดนี้เพื่อเลื่อนใบหน้าให้อยู่กลางวงกลม */
-      background: #1e1b4b;
-      border: 3px solid rgba(255, 255, 255, 0.8);
+      padding: 5px;
+      background: linear-gradient(135deg, #fde047, #f59e0b, #a855f7);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.4);
+      flex-shrink: 0;
     }
 
     .avatar-img {
@@ -105,8 +62,9 @@
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      background: #1e1b4b;
-      border: 3px solid rgba(255, 255, 255, 0.8);
+      object-position: 50% 15%;
+      background: #2e1065;
+      border: 3px solid #fef3c7;
     }
 
     .profile-details {
@@ -115,8 +73,8 @@
 
     .badge-role {
       display: inline-block;
-      background: rgba(251, 191, 36, 0.2);
-      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(168, 85, 247, 0.25));
+      border: 1px solid rgba(251, 191, 36, 0.6);
       color: #fde68a;
       font-size: 0.78rem;
       padding: 4px 14px;
@@ -129,12 +87,14 @@
       font-weight: 700;
       letter-spacing: 0.3px;
       margin-bottom: 4px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      background: linear-gradient(to right, #ffffff, #fef08a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .profile-sub {
       font-size: 0.95rem;
-      color: #c4b5fd;
+      color: #e9d5ff;
       margin-bottom: 14px;
     }
 
@@ -147,14 +107,14 @@
     }
 
     .bio-box {
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-left: 4px solid #fbbf24;
+      background: rgba(23, 8, 46, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-left: 4px solid #f59e0b;
       border-radius: 16px;
       padding: 14px 18px;
       font-size: 0.86rem;
       line-height: 1.65;
-      color: #e2e8f0;
+      color: #f3e8ff;
     }
 
     .bio-box ul {
@@ -172,8 +132,8 @@
     }
 
     .stat-pill {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(245, 158, 11, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 18px;
       padding: 14px 18px;
       display: flex;
@@ -188,11 +148,12 @@
       font-size: 1.5rem;
       font-weight: 700;
       color: #fbbf24;
+      text-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
     }
 
     .stat-label {
       font-size: 0.72rem;
-      color: #cbd5e1;
+      color: #e9d5ff;
       margin-top: 2px;
     }
 
@@ -203,10 +164,10 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      color: #f8fafc;
+      color: #fef3c7;
     }
 
-    /* ตารางปุ่มแอป 6 ปุ่ม (3x2 บนจอใหญ่) */
+    /* ตารางปุ่มแอป 6 ปุ่ม โทนม่วง-ทอง */
     .app-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -214,10 +175,10 @@
     }
 
     .app-card {
-      background: rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(46, 16, 101, 0.48);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(251, 191, 36, 0.25);
       border-radius: 24px;
       padding: 26px 16px;
       text-align: center;
@@ -227,14 +188,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
     .app-card:hover {
       transform: translateY(-8px) scale(1.02);
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(88, 28, 135, 0.65);
       border-color: #fbbf24;
-      box-shadow: 0 20px 35px rgba(168, 85, 247, 0.35);
+      box-shadow: 0 20px 38px rgba(245, 158, 11, 0.3);
     }
 
     /* กล่องใส่รูปภาพไอคอน 3D (.png) */
@@ -247,10 +208,11 @@
       justify-content: center;
       margin-bottom: 16px;
       padding: 10px;
+      font-size: 40px;
       box-shadow: 
         inset 0 3px 8px rgba(255, 255, 255, 0.55),
-        inset 0 -5px 10px rgba(0, 0, 0, 0.35),
-        0 12px 20px rgba(0, 0, 0, 0.35);
+        inset 0 -5px 10px rgba(0, 0, 0, 0.4),
+        0 12px 22px rgba(0, 0, 0, 0.4);
       transition: transform 0.3s ease;
     }
 
@@ -270,23 +232,24 @@
       transform: scale(1.1);
     }
 
-    /* สีพื้นหลังรองรับไอคอน 3D ทั้ง 6 ปุ่ม */
-    .c-purple { background: linear-gradient(145deg, rgba(168, 85, 247, 0.85), rgba(107, 33, 168, 0.9)); }
-    .c-gold   { background: linear-gradient(145deg, rgba(251, 191, 36, 0.85), rgba(180, 83, 9, 0.9)); }
-    .c-blue   { background: linear-gradient(145deg, rgba(56, 189, 248, 0.85), rgba(29, 78, 216, 0.9)); }
-    .c-green  { background: linear-gradient(145deg, rgba(52, 211, 153, 0.85), rgba(4, 120, 87, 0.9)); }
-    .c-pink   { background: linear-gradient(145deg, rgba(244, 114, 182, 0.85), rgba(190, 24, 93, 0.9)); }
-    .c-cyan   { background: linear-gradient(145deg, rgba(34, 211, 238, 0.85), rgba(14, 116, 144, 0.9)); }
+    /* เฉดสีม่วงและทองสลับมิติทั้ง 6 ปุ่ม */
+    .c-purple-1 { background: linear-gradient(145deg, #a855f7, #581c87); }
+    .c-gold-1   { background: linear-gradient(145deg, #fde047, #d97706); }
+    .c-purple-2 { background: linear-gradient(145deg, #9333ea, #3b0764); }
+    .c-gold-2   { background: linear-gradient(145deg, #fbbf24, #b45309); }
+    .c-purple-3 { background: linear-gradient(145deg, #c084fc, #6b21a8); }
+    .c-gold-3   { background: linear-gradient(145deg, #f59e0b, #78350f); }
 
     .app-title {
       font-size: 1.05rem;
       font-weight: 600;
       margin-bottom: 4px;
+      color: #ffffff;
     }
 
     .app-desc {
       font-size: 0.78rem;
-      color: #cbd5e1;
+      color: #e9d5ff;
     }
 
     @media (max-width: 768px) {
@@ -304,19 +267,13 @@
 </head>
 <body>
 
-  <!-- ลูกแก้ว 3D ลอยด้านหลัง -->
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
   <div class="container">
     
     <!-- การ์ดโปรไฟล์ผู้จัดทำ -->
     <div class="glass-card">
       <div class="profile-top">
         <div class="avatar-ring">
-          <!-- อัปโหลดรูปคุณชื่อ profile.jpg ไว้คู่กับ index.html -->
-          <img src="profile.jpg" alt="รูปผู้จัดทำ" class="avatar-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23312e81%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%23c4b5fd%22/><path d=%22M20 88 C20 65, 80 65, 80 88%22 fill=%22%23c4b5fd%22/></svg>'">
+          <img src="profile.jpg" alt="รูปผู้จัดทำ" class="avatar-img">
         </div>
         <div class="profile-details">
           <span class="badge-role">✦ ผู้พัฒนาและดูแลระบบ</span>
@@ -326,7 +283,7 @@
           <div class="bio-grid">
             <div class="bio-box">
               <ul>
-                <li>ปัจจุบัน: ปฏิบัติงานด้าน... (สำรวจ,ออกแบบ,ประมาณการระบบไฟฟ้า)</li>
+                <li>ปัจจุบัน: ปฏิบัติงานด้านสำรวจ ออกแบบ และประมาณการระบบไฟฟ้า</li>
                 <li>พัฒนาระบบเว็บแอปพลิเคชันเพื่อลดขั้นตอนงานด้านเอกสาร</li>
                 <li>ออกแบบระบบฐานข้อมูลและฟอร์มอัตโนมัติ Auto Flow</li>
               </ul>
@@ -346,7 +303,7 @@
       </div>
     </div>
 
-    <!-- รายการเว็บแอป 6 ปุ่ม -->
+    <!-- รายการเว็บแอป 6 ปุ่ม (รองรับอัปโหลดไฟล์ icon1.png - icon6.png) -->
     <div class="section-title">
       <span>❖ เว็บแอปพลิเคชันพร้อมใช้งาน</span>
     </div>
@@ -355,8 +312,8 @@
       
       <!-- ปุ่ม 1: อัปโหลดรูปชื่อ icon1.png -->
       <a href="https://ใส่ลิงก์เว็บแอปที่1.com" target="_blank" class="app-card">
-        <div class="icon-3d-img-box c-purple">
-          <img src="icon1.png" alt="Icon 1" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 64 64%22><text y=%2248%22 x=%2212%22 font-size=%2242%22>⏰</text></svg>'">
+        <div class="icon-3d-img-box c-purple-1">
+          <img src="icon1.png" alt="Icon 1" onerror="this.outerHTML='<span>⏰</span>'">
         </div>
         <div class="app-title">ระบบลงเวลา</div>
         <div class="app-desc">บันทึกเวลาปฏิบัติงาน</div>
@@ -364,8 +321,8 @@
 
       <!-- ปุ่ม 2: อัปโหลดรูปชื่อ icon2.png -->
       <a href="https://ใส่ลิงก์เว็บแอปที่2.com" target="_blank" class="app-card">
-        <div class="icon-3d-img-box c-gold">
-          <img src="icon2.png" alt="Icon 2" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 64 64%22><text y=%2248%22 x=%2212%22 font-size=%2242%22>📑</text></svg>'">
+        <div class="icon-3d-img-box c-gold-1">
+          <img src="icon2.png" alt="Icon 2" onerror="this.outerHTML='<span>📑</span>'">
         </div>
         <div class="app-title">จัดซื้อจัดจ้าง</div>
         <div class="app-desc">สร้างเอกสารขออนุมัติ</div>
@@ -373,8 +330,8 @@
 
       <!-- ปุ่ม 3: อัปโหลดรูปชื่อ icon3.png -->
       <a href="https://ใส่ลิงก์เว็บแอปที่3.com" target="_blank" class="app-card">
-        <div class="icon-3d-img-box c-blue">
-          <img src="icon3.png" alt="Icon 3" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 64 64%22><text y=%2248%22 x=%2212%22 font-size=%2242%22>📝</text></svg>'">
+        <div class="icon-3d-img-box c-purple-2">
+          <img src="icon3.png" alt="Icon 3" onerror="this.outerHTML='<span>📝</span>'">
         </div>
         <div class="app-title">กรอกแบบฟอร์ม</div>
         <div class="app-desc">พิมพ์เอกสารอัตโนมัติ</div>
@@ -382,8 +339,8 @@
 
       <!-- ปุ่ม 4: อัปโหลดรูปชื่อ icon4.png -->
       <a href="https://ใส่ลิงก์เว็บแอปที่4.com" target="_blank" class="app-card">
-        <div class="icon-3d-img-box c-green">
-          <img src="icon4.png" alt="Icon 4" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 64 64%22><text y=%2248%22 x=%2212%22 font-size=%2242%22>📊</text></svg>'">
+        <div class="icon-3d-img-box c-gold-2">
+          <img src="icon4.png" alt="Icon 4" onerror="this.outerHTML='<span>📊</span>'">
         </div>
         <div class="app-title">ฐานข้อมูล</div>
         <div class="app-desc">ตรวจสอบรายการในชีต</div>
@@ -391,8 +348,8 @@
 
       <!-- ปุ่ม 5: อัปโหลดรูปชื่อ icon5.png -->
       <a href="https://ใส่ลิงก์เว็บแอปที่5.com" target="_blank" class="app-card">
-        <div class="icon-3d-img-box c-pink">
-          <img src="icon5.png" alt="Icon 5" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 64 64%22><text y=%2248%22 x=%2212%22 font-size=%2242%22>⚙️</text></svg>'">
+        <div class="icon-3d-img-box c-purple-3">
+          <img src="icon5.png" alt="Icon 5" onerror="this.outerHTML='<span>⚙️</span>'">
         </div>
         <div class="app-title">ระบบงานซ่อมบำรุง</div>
         <div class="app-desc">แจ้งซ่อมและติดตามงาน</div>
@@ -400,8 +357,8 @@
 
       <!-- ปุ่ม 6: อัปโหลดรูปชื่อ icon6.png -->
       <a href="https://ใส่ลิงก์เว็บแอปที่6.com" target="_blank" class="app-card">
-        <div class="icon-3d-img-box c-cyan">
-          <img src="icon6.png" alt="Icon 6" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 64 64%22><text y=%2248%22 x=%2212%22 font-size=%2242%22>📁</text></svg>'">
+        <div class="icon-3d-img-box c-gold-3">
+          <img src="icon6.png" alt="Icon 6" onerror="this.outerHTML='<span>📁</span>'">
         </div>
         <div class="app-title">คลังเอกสาร</div>
         <div class="app-desc">ดาวน์โหลดคู่มือและแบบฟอร์ม</div>
