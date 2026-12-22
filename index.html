@@ -13,26 +13,71 @@
       font-family: 'Prompt', sans-serif;
     }
 
-    body {
+        body {
       min-height: 100vh;
-      /* พื้นหลังสไตล์ Futuristic HUD สีน้ำเงินเข้ม-ม่วง พร้อมเส้นตารางกริด */
+      /* ดึงภาพ 3D Isometric มาเป็นพื้นหลังเต็มจอและตรึงให้อยู่กับที่เวลาเลื่อนหน้าจอ */
       background-color: #090d1e;
       background-image: 
-        radial-gradient(circle at 80% 15%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
-        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        linear-gradient(rgba(9, 13, 30, 0.72), rgba(13, 18, 42, 0.82)),
+        url('bg-grid.jpg'); /* ถ้าไฟล์ของคุณเป็น .png ให้แก้ตรงนี้เป็น bg-grid.png */
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
       color: #ffffff;
       display: flex;
       justify-content: center;
       padding: 35px 20px;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* เลเยอร์ SVG เส้น Neon วิ่งเคลื่อนไหวซ้อนทับพื้นหลัง */
+    .neon-overlay-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* คลิกทะลุไปกดปุ่มเว็บแอปได้ปกติ */
+      z-index: 0;
+      opacity: 0.85;
+    }
+
+    .neon-line-purple {
+      fill: none;
+      stroke: #c084fc;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 120 480;
+      filter: drop-shadow(0 0 8px #a855f7) drop-shadow(0 0 16px #9333ea);
+      animation: flowNeon 6s linear infinite;
+    }
+
+    .neon-line-gold {
+      fill: none;
+      stroke: #fbbf24;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 100 500;
+      filter: drop-shadow(0 0 8px #f59e0b) drop-shadow(0 0 16px #d97706);
+      animation: flowNeonReverse 7s linear infinite;
+    }
+
+    @keyframes flowNeon {
+      0% { stroke-dashoffset: 600; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes flowNeonReverse {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 600; }
     }
 
     .container {
       width: 100%;
       max-width: 960px;
+      position: relative;
+      z-index: 1; /* ให้อยู่เหนือเลเยอร์เส้นแสงวิ่ง */
     }
 
     /* ================= การ์ดโปรไฟล์สไตล์ Cyber HUD ================= */
@@ -303,9 +348,18 @@
   </style>
 </head>
 <body>
-
-  <div class="container">
+  <!-- เลเยอร์เส้นแสง Neon สีม่วง-ทอง วิ่งแนวเส้น Isometric -->
+  <svg class="neon-overlay-bg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+    <!-- เส้นไฟสีม่วงวิ่งฝั่งซ้าย-บน -->
+    <path class="neon-line-purple" d="M -50 280 L 320 465 L 720 265 L 1120 465 L 1500 275" />
+    <path class="neon-line-purple" d="M 180 -20 L 580 180 L 380 280 L 780 480 L 520 610" />
     
+    <!-- เส้นไฟสีทองวิ่งฝั่งขวา-ล่าง -->
+    <path class="neon-line-gold" d="M 1500 520 L 1120 330 L 720 530 L 320 330 L -50 515" />
+    <path class="neon-line-gold" d="M 920 820 L 620 670 L 840 560 L 460 370 L 680 260" />
+  </svg>
+
+  <div class="container">    
     <!-- การ์ดโปรไฟล์ผู้จัดทำ -->
     <div class="glass-card">
       <div class="profile-top">
