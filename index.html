@@ -13,16 +13,9 @@
       font-family: 'Prompt', sans-serif;
     }
 
-        body {
+            body {
       min-height: 100vh;
-      /* ดึงภาพ 3D Isometric มาเป็นพื้นหลังเต็มจอและตรึงให้อยู่กับที่เวลาเลื่อนหน้าจอ */
       background-color: #090d1e;
-            background-image: 
-        linear-gradient(rgba(9, 13, 30, 0.72), rgba(13, 18, 42, 0.82)),
-        url('bg-grid.png'); /* ถ้าไฟล์ของคุณเป็น .png ให้แก้ตรงนี้เป็น bg-grid.png */
-      background-size: cover;
-      background-position: center center;
-      background-attachment: fixed;
       color: #ffffff;
       display: flex;
       justify-content: center;
@@ -31,17 +24,29 @@
       position: relative;
     }
 
-    /* เลเยอร์ SVG เส้น Neon วิ่งเคลื่อนไหวซ้อนทับพื้นหลัง */
+    /* เลเยอร์ภาพพื้นหลัง + เส้น Neon ที่ล็อกพิกัดตรงกัน 100% */
     .neon-overlay-bg {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none; /* คลิกทะลุไปกดปุ่มเว็บแอปได้ปกติ */
+      pointer-events: none;
       z-index: 0;
-      opacity: 0.85;
     }
+
+    /* ม่านโปร่งแสงทับพื้นหลังให้อ่านตัวหนังสือชัดเจน */
+    .bg-dimmer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(9, 13, 30, 0.68), rgba(13, 18, 42, 0.78));
+      pointer-events: none;
+      z-index: 0;
+    }
+
 
     .neon-line-purple {
       fill: none;
@@ -60,7 +65,7 @@
       stroke-linecap: round;
       stroke-dasharray: 100 500;
       filter: drop-shadow(0 0 8px #f59e0b) drop-shadow(0 0 16px #d97706);
-      animation: flowNeonReverse 7s linear infinite;
+      animation: flowNeon 6s linear infinite;
     }
 
     @keyframes flowNeon {
@@ -348,16 +353,31 @@
   </style>
 </head>
 <body>
-  <!-- เลเยอร์เส้นแสง Neon สีม่วง-ทอง วิ่งแนวเส้น Isometric -->
-  <svg class="neon-overlay-bg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-    <!-- เส้นไฟสีม่วงวิ่งฝั่งซ้าย-บน -->
-    <path class="neon-line-purple" d="M -50 280 L 320 465 L 720 265 L 1120 465 L 1500 275" />
-    <path class="neon-line-purple" d="M 180 -20 L 580 180 L 380 280 L 780 480 L 520 610" />
-    
-    <!-- เส้นไฟสีทองวิ่งฝั่งขวา-ล่าง -->
-    <path class="neon-line-gold" d="M 1500 520 L 1120 330 L 720 530 L 320 330 L -50 515" />
-    <path class="neon-line-gold" d="M 920 820 L 620 670 L 840 560 L 460 370 L 680 260" />
+<body>
+
+  <!-- ภาพพื้นหลัง + เส้น Neon วิ่งออกจากหม้อแปลงกลางไปหาอุปกรณ์รอบทิศ -->
+  <svg class="neon-overlay-bg" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice">
+    <image href="bg-grid.png" x="0" y="0" width="1440" height="810" preserveAspectRatio="xMidYMid slice" />
+
+    <!-- 1. เส้นสีม่วง: วิ่งจากหม้อแปลงกลาง -> ขึ้นไปหาสถานีซ้ายบน -->
+    <path class="neon-line-purple" d="M 650 375 L 555 320 L 420 395 L 330 345" />
+    <path class="neon-line-purple" d="M 665 365 L 570 310 L 680 245 L 620 210" />
+
+    <!-- 2. เส้นสีม่วง: วิ่งจากหม้อแปลงกลาง -> ลงไปหาสถานีซ้ายล่าง -->
+    <path class="neon-line-purple" d="M 645 435 L 545 495 L 440 435 L 365 480" />
+    <path class="neon-line-purple" d="M 665 445 L 565 505 L 675 570 L 625 600" />
+
+    <!-- 3. เส้นสีทอง: วิ่งจากหม้อแปลงกลาง -> ขึ้นไปหาเสาส่งไฟฟ้าขวาบน -->
+    <path class="neon-line-gold" d="M 780 365 L 875 310 L 765 245 L 820 210" />
+    <path class="neon-line-gold" d="M 795 375 L 890 320 L 1025 395 L 1110 345" />
+
+    <!-- 4. เส้นสีทอง: วิ่งจากหม้อแปลงกลาง -> ลงไปหาตู้ควบคุมขวาล่าง -->
+    <path class="neon-line-gold" d="M 795 435 L 895 495 L 1005 430 L 1080 475" />
+    <path class="neon-line-gold" d="M 775 445 L 875 505 L 765 570 L 815 600" />
   </svg>
+
+  <!-- ม่านกรองแสงให้อ่านตัวอักษรชัดเจน -->
+  <div class="bg-dimmer"></div>
 
   <div class="container">    
     <!-- การ์ดโปรไฟล์ผู้จัดทำ -->
